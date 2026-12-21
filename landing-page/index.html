@@ -153,10 +153,12 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
       gap: 16px;
     }
     .card {
+      color: inherit;
+      text-decoration: none;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -178,19 +180,9 @@
     }
     .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .card p { color: var(--muted); font-size: 13px; line-height: 1.45; }
-    .upvote {
-      margin-left: auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--ph-orange);
-      flex-shrink: 0;
-    }
-    .upvote small { display: block; color: var(--muted); font-weight: 600; font-size: 10px; }
+    .card:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .card-arrow { margin-left: auto; font-weight: 700; }
+    section[id] { scroll-margin-top: 100px; }
 
     /* ===== Footer ===== */
     footer {
@@ -205,6 +197,7 @@
     @media (max-width: 640px) {
       .hero h1 { font-size: 32px; }
       .featured-card { flex-direction: column; text-align: center; }
+      header { flex-direction: column; gap: 10px; }
       nav a { margin-left: 12px; font-size: 13px; }
     }
   </style>
@@ -240,30 +233,30 @@
   <section class="section" id="tools">
     <h2>More AI Resources</h2>
     <div class="grid">
-      <div class="card">
-        <div class="card-icon">🧠</div>
+      <a class="card" href="https://www.therundown.ai/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">🧠</div>
         <div>
-          <h3>AI Newsletters</h3>
-          <p>Weekly digests covering models, funding, and product launches.</p>
+          <h3>The Rundown AI</h3>
+          <p>Read daily AI news and practical guides.</p>
         </div>
-        <div class="upvote">▲<small>128</small></div>
-      </div>
-      <div class="card">
-        <div class="card-icon">🛠️</div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://www.futurepedia.io/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">🛠️</div>
         <div>
-          <h3>Tool Directories</h3>
-          <p>Curated collections of AI apps by category — writing, image, code, sales.</p>
+          <h3>Futurepedia</h3>
+          <p>Browse AI tools by category and task.</p>
         </div>
-        <div class="upvote">▲<small>96</small></div>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎓</div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://huggingface.co/learn" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">🎓</div>
         <div>
-          <h3>Learning Hubs</h3>
-          <p>Courses and masterclasses to sharpen your AI skills.</p>
+          <h3>Hugging Face Learn</h3>
+          <p>Explore hands-on courses on AI models and agents.</p>
         </div>
-        <div class="upvote">▲<small>84</small></div>
-      </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
